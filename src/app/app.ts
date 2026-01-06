@@ -1,11 +1,25 @@
-import {Component} from '@angular/core';
+import { Component } from "@angular/core";
+import { HomeComponent } from "./home/home";
 
 @Component({
-  selector: 'app-root',
-  imports: [],
-  template: ` <h1>Default</h1> `,
-  styleUrls: ['./app.css'],
+  selector: "app-root",
+  standalone: true,
+  imports: [HomeComponent],
+  template: `
+    <main>
+      <header class="brand-name">
+        <img
+          class="brand-logo"
+          src="/assets/logo.svg"
+          alt="logo"
+          aria-hidden="true"
+        />
+      </header>
+      <section class="content">
+        <app-home />
+      </section>
+    </main>
+  `,
+  styleUrls: ["./app.css"],
 })
-export class App {
-  title = 'default';
-}
+export class App {}
